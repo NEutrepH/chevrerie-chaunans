@@ -1,0 +1,752 @@
+/* ───────────── RÉSERVER : l'étagère de la fromagerie ───────────── */
+
+.boutique {
+  position: relative;
+  padding: clamp(6rem, 15vh, 10rem) var(--marge) clamp(7rem, 17vh, 11rem);
+  background: url('../assets/carreau.svg') 0 0 / 72px 72px;
+}
+
+.boutique__entete {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: end;
+  gap: 2.5rem clamp(2rem, 6vw, 6rem);
+  max-width: var(--largeur);
+  margin: 0 auto clamp(3.5rem, 9vh, 5.5rem);
+}
+
+.boutique__entete h2 {
+  max-width: 12ch;
+  font-size: var(--t-2xl);
+}
+
+.boutique__intro {
+  max-width: 34rem;
+  margin-top: 1.5rem;
+  font-size: var(--t-l);
+  line-height: 1.5;
+}
+
+.etapes-resa {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.8rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: etape;
+}
+
+.etapes-resa li {
+  display: grid;
+  grid-template-columns: 2.3rem 1fr;
+  align-items: baseline;
+  max-width: 32rem;
+}
+
+.etapes-resa li::before {
+  counter-increment: etape;
+  content: counter(etape);
+  font-family: var(--serif);
+  font-size: 1.45rem;
+}
+
+/* L'ardoise de la semaine */
+.ardoise {
+  position: relative;
+  padding: clamp(1.5rem, 3vw, 2.2rem);
+  border: clamp(10px, 1.2vw, 14px) solid var(--chene);
+  border-radius: 8px;
+  background-color: #2f3532;
+  color: #f1efe6;
+  box-shadow:
+    inset 0 0 0 2px rgba(0, 0, 0, 0.25),
+    inset 0 0 50px rgba(0, 0, 0, 0.35),
+    0 26px 50px -24px rgba(43, 28, 19, 0.55);
+}
+
+.ardoise::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--tex-grain);
+  background-size: 220px;
+  mix-blend-mode: soft-light;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.ardoise__titre {
+  margin-bottom: 0.7rem;
+  font-family: var(--serif);
+  font-size: var(--t-xl);
+  line-height: 1.15;
+  color: #fbf6e3;
+}
+
+.ardoise p + p {
+  margin-top: 0.4rem;
+}
+
+.ardoise__ferme {
+  display: none;
+}
+
+body.saison-fermee .ardoise__ferme {
+  display: block;
+}
+
+body.saison-fermee .ardoise__ouvert {
+  display: none;
+}
+
+.liste-attente {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 1rem;
+  margin-top: 1.3rem;
+}
+
+.champ--ardoise input {
+  border-bottom-color: rgba(241, 239, 230, 0.75);
+}
+
+.champ--ardoise .champ__erreur {
+  color: #ffb4a3;
+}
+
+.liste-attente__merci {
+  margin-top: 1rem;
+  font-weight: 600;
+  color: var(--paille-clair);
+}
+
+/* Onglets */
+.onglets {
+  display: flex;
+  gap: 0.5rem;
+  max-width: var(--largeur);
+  margin: 0 auto 3rem;
+}
+
+.onglet {
+  min-height: 2.75rem;
+  padding: 0.55rem 1.35rem;
+  border: 1.5px solid var(--noyer);
+  border-radius: 999px;
+  background: rgba(251, 250, 245, 0.7);
+  font-weight: 650;
+  font-size: var(--t-s);
+  cursor: pointer;
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+}
+
+.onglet[aria-selected='true'] {
+  background: var(--noyer);
+  color: var(--lait);
+}
+
+/* Étagère : chaque article pose sur sa planche, et les planches se raccordent */
+.etagere {
+  --ecart: clamp(1.2rem, 3vw, 3rem);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 248px), 1fr));
+  gap: 4rem var(--ecart);
+  max-width: var(--largeur);
+  margin: 0 auto;
+}
+
+.article {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.article__planche {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: clamp(150px, 15vw, 196px);
+}
+
+.article__planche::after {
+  content: '';
+  position: absolute;
+  left: calc(var(--ecart) / -2 - 1px);
+  right: calc(var(--ecart) / -2 - 1px);
+  bottom: -16px;
+  height: 22px;
+  background:
+    url('../assets/bois-h.svg'),
+    linear-gradient(#a26c3c, #7c4e28);
+  background-size: 900px 240px, auto;
+  box-shadow:
+    0 12px 0 -2px #5e3a1e,
+    0 26px 26px -10px rgba(43, 28, 19, 0.4);
+}
+
+.article__illu {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 250px;
+  margin-bottom: -6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: transform 0.45s cubic-bezier(0.25, 1.5, 0.45, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.article__illu .illu {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.article__illu:hover {
+  transform: translateY(-10px) rotate(-1.5deg);
+}
+
+.article__illu:active {
+  transform: translateY(-4px) scale(0.98);
+}
+
+.article__illu:disabled {
+  cursor: default;
+  transform: none;
+}
+
+/* L'étiquette kraft accrochée sous la planche */
+.article__etiquette {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  gap: 0.4rem;
+  margin-top: 2.6rem;
+  padding: 1.2rem 1.2rem 1.15rem;
+  border-radius: 4px;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.12), rgba(0, 0, 0, 0.03)),
+    #e9d6ac;
+  box-shadow: 0 10px 22px -14px rgba(43, 28, 19, 0.6);
+  transform: rotate(var(--penche, 0deg));
+}
+
+.article__etiquette::before {
+  content: '';
+  position: absolute;
+  top: -1.9rem;
+  left: 50%;
+  width: 1.5px;
+  height: 2.2rem;
+  background: #8a6a3e;
+}
+
+.article__etiquette::after {
+  content: '';
+  position: absolute;
+  top: 0.35rem;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: #c8ddce;
+  box-shadow: inset 0 0 0 1.5px #a8875a;
+}
+
+.article__nom {
+  margin-top: 0.4rem;
+  font-size: 1.42rem;
+  line-height: 1.1;
+}
+
+.article__desc {
+  font-size: var(--t-s);
+  line-height: 1.45;
+}
+
+.article__format {
+  font-size: var(--t-xs);
+  opacity: 0.75;
+}
+
+.article__ligne {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-top: 0.4rem;
+  padding-top: 0.6rem;
+  border-top: 1px dashed rgba(43, 28, 19, 0.35);
+}
+
+.article__prix {
+  font-family: var(--serif);
+  font-size: 1.55rem;
+}
+
+.article__stock {
+  font-size: var(--t-xs);
+  font-weight: 650;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.article__stock.est-bas {
+  color: var(--violet);
+}
+
+.article__action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+  min-height: 2.75rem;
+}
+
+.article__ajouter {
+  flex: 1;
+}
+
+.article__bientot {
+  font-size: var(--t-s);
+  font-weight: 650;
+  opacity: 0.8;
+}
+
+.qte {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2.75rem;
+  padding: 0.2rem;
+  border-radius: 999px;
+  background: var(--noyer);
+  color: var(--paille-clair);
+}
+
+.qte button {
+  display: grid;
+  place-items: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.qte button:hover {
+  background: rgba(239, 217, 155, 0.15);
+}
+
+.qte button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.qte__n {
+  min-width: 2ch;
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tampons à l'encre violette */
+.tampon {
+  position: absolute;
+  z-index: 3;
+  padding: 0.25em 0.6em 0.3em;
+  border: 3px solid currentColor;
+  border-radius: 6px;
+  color: var(--violet);
+  font-family: var(--sans);
+  font-weight: 800;
+  font-stretch: 80%;
+  font-size: 1.35rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  -webkit-mask-image: var(--tex-usure);
+  mask-image: var(--tex-usure);
+  -webkit-mask-size: 200px;
+  mask-size: 200px;
+  pointer-events: none;
+}
+
+.tampon--epuise {
+  left: 50%;
+  top: 46%;
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(-12deg) scale(1.6);
+  transition:
+    opacity 0.2s,
+    transform 0.4s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+.article.est-epuise .tampon--epuise {
+  opacity: 0.92;
+  transform: translate(-50%, -50%) rotate(-12deg) scale(1);
+}
+
+.article.est-epuise .illu {
+  filter: saturate(0.4) opacity(0.6);
+}
+
+/* Le bouton panier */
+.panier {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 850;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3.4rem;
+  padding: 0.55rem 1.2rem 0.55rem 0.9rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--noyer);
+  color: var(--paille-clair);
+  font-weight: 650;
+  box-shadow: 0 16px 34px -14px rgba(43, 28, 19, 0.7);
+  cursor: pointer;
+  transition: transform 0.4s var(--ease);
+}
+
+.panier:hover {
+  transform: translateY(-3px);
+}
+
+.panier__icone {
+  width: 26px;
+  height: 26px;
+}
+
+.panier__nb {
+  display: grid;
+  place-items: center;
+  min-width: 1.6rem;
+  height: 1.6rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: var(--paille);
+  color: var(--noyer);
+  font-size: var(--t-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.panier__total {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.1rem;
+}
+
+.panier.saute {
+  animation: saute 0.5s cubic-bezier(0.25, 1.6, 0.45, 1);
+}
+
+@keyframes saute {
+  30% {
+    transform: scale(1.12) rotate(-3deg);
+  }
+}
+
+.vol {
+  position: fixed;
+  z-index: 9400;
+  pointer-events: none;
+}
+
+/* Le bon de réservation, comme une page de carnet à souches */
+.tiroir {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  visibility: hidden;
+  transition: visibility 0s linear 0.65s;
+}
+
+.tiroir.est-ouvert {
+  visibility: visible;
+  transition: visibility 0s;
+}
+
+.tiroir__voile {
+  position: absolute;
+  inset: 0;
+  background: rgba(30, 20, 13, 0.5);
+  opacity: 0;
+  transition: opacity 0.45s;
+}
+
+.tiroir.est-ouvert .tiroir__voile {
+  opacity: 1;
+}
+
+.tiroir__bon {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(500px, 100%);
+  height: 100%;
+  padding: 2.2rem clamp(1.3rem, 4vw, 2.2rem) 2.6rem clamp(1.8rem, 5vw, 2.8rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background:
+    repeating-linear-gradient(transparent 0 31px, rgba(147, 174, 157, 0.28) 31px 32px),
+    var(--lait);
+  background-position: 0 14px;
+  box-shadow: -20px 0 50px -20px rgba(30, 20, 13, 0.5);
+  transform: translateX(105%);
+  transition: transform 0.65s var(--ease-porte);
+}
+
+.tiroir.est-ouvert .tiroir__bon {
+  transform: none;
+}
+
+/* Le pointillé de la souche, à gauche */
+.tiroir__bon::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0.65rem;
+  width: 2px;
+  background: radial-gradient(circle, rgba(43, 28, 19, 0.4) 0 1.4px, transparent 1.8px) 0 0 / 2px 9px repeat-y;
+}
+
+.tiroir__bon:focus {
+  outline: none;
+}
+
+.bon__entete {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 2.5rem 1.8rem 0;
+}
+
+.bon__sceau {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  color: var(--violet);
+  transform: rotate(-10deg);
+  opacity: 0.85;
+}
+
+.bon__entete h2 {
+  font-size: 1.85rem;
+}
+
+.bon__entete p {
+  margin-top: 0.25rem;
+  font-size: var(--t-s);
+}
+
+.bon__lignes {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.ligne-bon {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.3rem 1rem;
+  align-items: center;
+}
+
+.ligne-bon__nom {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  min-width: 0;
+  font-family: var(--serif);
+  font-size: 1.12rem;
+}
+
+.ligne-bon__nom span:first-child {
+  flex: none;
+  max-width: 70%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ligne-bon__points {
+  flex: 1;
+  min-width: 1rem;
+  border-bottom: 2px dotted rgba(43, 28, 19, 0.35);
+  transform: translateY(-0.25em);
+}
+
+.ligne-bon__prix {
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+
+.ligne-bon .qte {
+  grid-column: 1 / -1;
+  justify-self: start;
+  flex: none;
+  min-height: 2.3rem;
+  gap: 0.6rem;
+}
+
+.ligne-bon .qte button {
+  width: 2rem;
+  height: 2rem;
+}
+
+.bon__vide {
+  padding: 1.5rem 0;
+  font-size: var(--t-m);
+}
+
+.bon__total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 1.6rem 0 1.4rem;
+  padding: 1rem 0;
+  border-top: 2px solid var(--noyer);
+  border-bottom: 2px solid var(--noyer);
+  font-weight: 650;
+}
+
+.bon__montant {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.9rem;
+}
+
+.bon__form {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.bon__note {
+  font-size: var(--t-xs);
+  line-height: 1.5;
+  opacity: 0.8;
+}
+
+.bon__erreur {
+  font-size: var(--t-s);
+  font-weight: 650;
+  color: var(--erreur);
+}
+
+.bon__erreur:empty {
+  display: none;
+}
+
+.bon__vue--merci {
+  display: grid;
+  gap: 1.1rem;
+  padding-top: 3.5rem;
+}
+
+.bon__tampon {
+  justify-self: start;
+  margin-bottom: 1rem;
+  padding: 0.2em 0.55em 0.25em;
+  border: 5px double currentColor;
+  border-radius: 10px;
+  color: var(--violet);
+  font-weight: 800;
+  font-stretch: 78%;
+  font-size: clamp(2.6rem, 9vw, 3.6rem);
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-transform: uppercase;
+  transform: rotate(-9deg);
+  -webkit-mask-image: var(--tex-usure);
+  mask-image: var(--tex-usure);
+  -webkit-mask-size: 220px;
+  mask-size: 220px;
+}
+
+.bon__merci-titre {
+  font-size: 2rem;
+}
+
+.bon__merci-titre:focus {
+  outline: none;
+}
+
+.bon__numero {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.bon__recap {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1rem 0;
+  border-top: 1px solid rgba(43, 28, 19, 0.2);
+  border-bottom: 1px solid rgba(43, 28, 19, 0.2);
+}
+
+.bon__rdv {
+  font-size: var(--t-l);
+  line-height: 1.45;
+}
+
+.bon__demo {
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  background: rgba(91, 62, 143, 0.1);
+  font-size: var(--t-s);
+}
+
+@media (max-width: 860px) {
+  .boutique__entete {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 540px) {
+  .etagere {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem var(--ecart);
+  }
+  .article__planche {
+    height: 120px;
+  }
+  .article__etiquette {
+    padding: 1rem 0.85rem;
+  }
+  .article__nom {
+    font-size: 1.15rem;
+  }
+  .article__desc {
+    display: none;
+  }
+  .article__ligne {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.1rem;
+  }
+  .liste-attente {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Tant que le stock n'est pas chargé, l'ardoise attend */
+body:not(.saison-ouverte):not(.saison-fermee) .ardoise > div {
+  visibility: hidden;
+}
