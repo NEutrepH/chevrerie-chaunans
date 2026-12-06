@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Les dernières questions · Chèvrerie de Chaunans</title>
+    <meta name="theme-color" content="#FBFAF5" />
+    <!-- Page de travail, envoyée par lien : elle reste hors des moteurs de recherche. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <script type="module" crossorigin src="./assets/questions-CH1YAiKJ.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/toast-CX-_biOA.js">
+    <link rel="stylesheet" crossorigin href="./assets/toast-B1RlycAr.css">
+    <link rel="stylesheet" crossorigin href="./assets/questions-7BST9abl.css">
+  </head>
+  <body class="collecte">
+    <svg class="defs" aria-hidden="true" focusable="false">
+      <symbol id="marque" viewBox="0 0 100 100">
+        <path fill-rule="evenodd" d="M30,98 C29,72 33,50 44,34 C50,28 58,27 65,31 C73,36 80,43 86,51 C89,55 88,60 83,62 C78,63 73,63 69,62 C64,61 60,62 58,67 C56,76 58,87 64,98 Z M60.4,40 a2.6,2.2 0 1 0 5.2,0 a2.6,2.2 0 1 0 -5.2,0 Z" />
+        <path d="M44,37 C41,25 33,15 21,10 C31,19 36,28 38,39 Z" />
+        <path d="M47,41 C39,40 30,43 23,49 C31,51 41,50 49,46 Z" />
+        <path d="M71,62 C71,70 69,78 65,85 C63,77 63,69 65,62 Z" />
+      </symbol>
+    </svg>
+
+    <a class="aller-contenu" href="#contenu">Aller aux questions</a>
+
+    <header class="barre">
+      <a class="barre__logo" href="./" aria-label="Chèvrerie de Chaunans, voir l’aperçu du site">
+        <svg viewBox="0 0 100 100" width="26" height="26" aria-hidden="true"><use href="#marque" fill="currentColor" /></svg>
+        <span>Chaunans</span>
+      </a>
+      <p class="barre__etat" role="status" aria-live="polite"><span class="barre__point" aria-hidden="true"></span><span data-etat></span></p>
+      <div class="barre__jauge" aria-hidden="true"><span data-jauge></span></div>
+    </header>
+
+    <main id="contenu" class="page">
+      <section class="ouverture">
+        <h1>Ce qu’il manque pour finir ton site</h1>
+        <p class="chapeau">Réponds à ce que tu sais, dans l’ordre que tu veux. Tout s’enregistre au fur et à mesure : tu peux t’arrêter et reprendre plus tard sur le même appareil.</p>
+        <p class="avis" data-avis hidden></p>
+        <div class="merci" hidden>
+          <span class="merci__tampon" aria-hidden="true">Reçu</span>
+          <p></p>
+        </div>
+        <nav class="sommaire" aria-label="Les parties du questionnaire">
+          <ul data-sommaire></ul>
+        </nav>
+      </section>
+
+      <div data-sections></div>
+
+      <section class="cloture" aria-labelledby="t-cloture">
+        <h2 id="t-cloture">C’est tout</h2>
+        <p data-bilan></p>
+        <button class="bouton bouton--large" type="button" data-fin>J’ai terminé</button>
+        <button class="lien" type="button" data-partager>Envoyer aussi une copie par message</button>
+      </section>
+    </main>
+
+    <div class="toast" role="status" aria-live="polite"></div>
+    <noscript><p class="avis page">Cette page a besoin de JavaScript pour enregistrer les réponses.</p></noscript>
+  </body>
+</html>
